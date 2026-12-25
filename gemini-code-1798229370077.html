@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiago & Valentina ❤️ Navidad & 5 Meses</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff5f5 0%, #fde2e4 45%, #fad2e1 100%);
+      color: #4a5568;
+      min-height: 100vh;
+    }
+    .font-cursive {
+      font-family: 'Dancing Script', cursive;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      animation: floatUp 9s linear infinite;
+      opacity: 0.55;
+      z-index: 0;
+    }
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #ffffff;
+      pointer-events: none;
+      animation: snowFall linear infinite;
+      text-shadow: 0 0 6px rgba(244, 63, 94, 0.35);
+      z-index: 1;
+    }
+    .click-heart {
+      position: fixed;
+      pointer-events: none;
+      animation: clickFloat 1.2s ease-out forwards;
+      z-index: 9999;
+    }
+    .side-decor {
+      position: fixed;
+      bottom: 18px;
+      z-index: 20;
+      pointer-events: none;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(16, 185, 129, 0.35);
+      border-radius: 9999px;
+      padding: 12px 10px;
+      box-shadow: 0 10px 25px rgba(190, 24, 93, 0.14);
+      animation: gentleBob 3.6s ease-in-out infinite;
+    }
+    @media (min-width: 1180px) {
+      .side-decor {
+        display: flex;
+      }
+    }
+    .side-left {
+      left: 18px;
+    }
+    .side-right {
+      right: 18px;
+      animation-delay: 1.4s;
+    }
+    .lights-bar {
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 12px;
+      background: rgba(20, 83, 45, 0.08);
+      border-radius: 9999px;
+    }
+    .bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      animation: blinkBulb 1.8s ease-in-out infinite;
+    }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes blinkBulb {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.75; }
+      100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-10vh) translateX(0px); opacity: 0.9; }
+      50% { transform: translateY(50vh) translateX(18px); opacity: 0.95; }
+      100% { transform: translateY(105vh) translateX(-12px); opacity: 0.2; }
+    }
+    @keyframes clickFloat {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(-50%, -120px) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="relative overflow-x-hidden" onclick="spawnHeart(event)">
+
+  <!-- Decoración navideña lateral (pantallas amplias) -->
+  <aside class="side-decor side-left" aria-hidden="true">
+    <span class="text-3xl leading-none">🎅</span>
+    <span class="text-[10px] font-semibold uppercase tracking-wider text-rose-700">Jo jo jo</span>
+  </aside>
+  <aside class="side-decor side-right" aria-hidden="true">
+    <span class="text-3xl leading-none">🦌</span>
+    <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-800">5 meses</span>
+  </aside>
+
+  <!-- Cartel de Bienvenida -->
+  <div id="welcome-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-opacity duration-500">
+    <div class="glass max-w-md w-full p-8 rounded-3xl text-center space-y-6 shadow-2xl border-2 border-rose-200">
+      <div class="w-20 h-20 bg-rose-100 rounded-full flex items-center justify-center mx-auto text-rose-500 shadow-inner">
+        <i data-lucide="sparkles" class="w-10 h-10 animate-pulse"></i>
+      </div>
+      <div class="space-y-2">
+        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">Edición Navidad & 5 Meses</span>
+        <h2 class="text-3xl font-bold font-cursive text-rose-600">Para una personita muy especial...</h2>
+        <p class="text-gray-600 text-sm">Aunque la distancia esté hoy, este rincón sigue siendo nuestro.</p>
+      </div>
+      <button onclick="closeModal(event)" class="w-full py-3.5 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold rounded-full shadow-lg hover:from-rose-600 hover:to-pink-600 transition transform hover:scale-[1.02] flex items-center justify-center space-x-2">
+        <span>Abrir la sorpresa</span>
+        <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Fondos animados -->
+  <div id="hearts-container"></div>
+  <div id="snow-container"></div>
+
+  <!-- Barra Superior -->
+  <header class="sticky top-0 z-50 glass shadow-sm py-3 px-6 flex justify-between items-center">
+    <div class="flex items-center space-x-2">
+      <span class="text-xl leading-none">🎄</span>
+      <span class="font-semibold text-rose-700 text-lg">Tiago & Valentina</span>
+    </div>
+    <div class="flex items-center space-x-3">
+      <button onclick="toggleEditMode(event)" id="edit-btn" class="flex items-center space-x-1 bg-rose-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-rose-600 transition shadow">
+        <i data-lucide="edit-3" class="w-4 h-4"></i>
+        <span id="edit-text">Modo Edición</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-10 relative z-10">
+
+    <!-- Encabezado -->
+    <section class="text-center space-y-3">
+      <div class="inline-flex items-center space-x-2 bg-white/80 text-emerald-700 px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm">
+        <span>🎅</span>
+        <span>Feliz Navidad & 5 Meses Juntos</span>
+        <span>🦌</span>
+      </div>
+      <h1 class="text-5xl md:text-7xl font-bold font-cursive text-rose-600 drop-shadow-sm">
+        Tiago & Valentina
+      </h1>
+      <p class="text-base md:text-lg text-rose-800 font-light max-w-xl mx-auto">
+        Un detalle a la distancia para celebrar lo que venimos construyendo.
+      </p>
+      <div class="lights-bar max-w-md mx-auto" aria-hidden="true">
+        <span class="bulb bg-rose-500" style="animation-delay:0s"></span>
+        <span class="bulb bg-emerald-500" style="animation-delay:0.25s"></span>
+        <span class="bulb bg-amber-400" style="animation-delay:0.5s"></span>
+        <span class="bulb bg-rose-400" style="animation-delay:0.75s"></span>
+        <span class="bulb bg-emerald-400" style="animation-delay:1s"></span>
+        <span class="bulb bg-amber-300" style="animation-delay:1.25s"></span>
+      </div>
+    </section>
+
+    <!-- Sección Reproductor Spotify (Playlist) -->
+    <section class="glass rounded-3xl p-6 shadow-xl space-y-4">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="music" class="text-emerald-600"></i>
+          <h2 class="text-2xl font-bold text-rose-800 font-cursive text-3xl">Nuestra Playlist</h2>
+        </div>
+        <button onclick="changeSpotify(event)" class="edit-only hidden bg-emerald-600 text-white px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-emerald-700">
+          Cambiar Playlist/Canción
+        </button>
+      </div>
+      <p class="text-xs text-gray-500">Elegí el tema que quieras y dale play acá mismo mientras recorrés la página.</p>
+      <div class="rounded-2xl overflow-hidden shadow">
+        <iframe id="spotify-frame"
+          style="border-radius:12px"
+          src="https://open.spotify.com/embed/playlist/2dZS3pp8u0kc7PckqEJ7TG?utm_source=generator"
+          width="100%"
+          height="352"
+          frameBorder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Sección Separada: Especial 5 Meses -->
+    <section class="glass rounded-3xl p-6 md:p-9 shadow-xl border-2 border-rose-200/90 space-y-4">
+      <div class="flex justify-between items-center border-b border-rose-200 pb-3">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="heart-handshake" class="text-rose-500"></i>
+          <h2 class="text-2xl font-bold text-rose-800 font-cursive text-3xl">Carta de los 5 Meses</h2>
+        </div>
+        <button onclick="editFiveMonths(event)" class="edit-only hidden text-rose-500 hover:text-rose-700">
+          <i data-lucide="edit-2" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="five-months-note" class="text-gray-700 leading-relaxed whitespace-pre-line text-base md:text-lg">Mi amor, ya 5 meses de novios, ya 5 meses siendo la persona más feliz del mundo, la verdad que paso muy rápido todo este tiempo y parece que fue hace muy poco que nos conocimos y arrancamos está hermosa historia. Agradezco muchísimo todo este tiempo que venimos pasando, cada cosa que vivimos y aprendemos juntos sin importar los momentos malos que tenemos, pero es precioso que pese a todo eso sigamos juntos amándonos tanto y apoyándonos el uno al otro. Ya sabes que me faltan muchísimas palabras para agradecerte todo lo que haces y sos por mi y para poder expresarte todo lo que siento, te amo demasiado y siempre va a ser así, y aunque tenga mis errores y me equivoqué en algunas cosas, trato de cambiar y mejorar por y para vos, porque quiero que vos seas la persona con la que esté toda mi vida, yo no quiero a nadie más si no sos vos, yo ya conocí al amor de mi vida, y me encanta porque es tan sano por los dos y tan verdadero. Sos la mejor cosa que me pasó en la vida y el mejor regalo que me pudo dar cualquier navidad (cumplir 5 meses con el amor de mi vida), ya casi se termina el año también y me dejó lo mejor del 2027 pero eso es para otra carta. Gracias por estar conmigo, por intentar, por ser todo lo que sos, y obvio que vamos por mucho más mi vida, te amo demasiado.
+Con muchísimo amor, tu futuro esposo.</div>
+    </section>
+
+    <!-- Galería de Fotos -->
+    <section class="glass rounded-3xl p-6 md:p-8 shadow-xl space-y-5">
+      <div class="flex items-center space-x-2 border-b border-rose-200 pb-3">
+        <i data-lucide="camera" class="text-rose-500"></i>
+        <h2 class="text-2xl font-bold text-rose-800 font-cursive text-3xl">Nuestras Fotos</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="bg-white/80 p-2 rounded-2xl shadow hover:scale-[1.02] transition">
+          <img src="foto1.jpg" alt="Nosotros" class="w-full h-64 object-cover rounded-xl">
+        </div>
+        <div class="bg-white/80 p-2 rounded-2xl shadow hover:scale-[1.02] transition">
+          <img src="foto2.jpg" alt="Cena juntos" class="w-full h-64 object-cover rounded-xl">
+        </div>
+        <div class="bg-white/80 p-2 rounded-2xl shadow hover:scale-[1.02] transition">
+          <img src="foto3.jpg" alt="Tarde linda" class="w-full h-64 object-cover rounded-xl">
+        </div>
+        <div class="bg-white/80 p-2 rounded-2xl shadow hover:scale-[1.02] transition">
+          <img src="foto4.jpg" alt="Juntos" class="w-full h-64 object-cover rounded-xl">
+        </div>
+        <div class="bg-white/80 p-2 rounded-2xl shadow hover:scale-[1.02] transition">
+          <img src="foto5.jpg" alt="Mate" class="w-full h-64 object-cover rounded-xl">
+        </div>
+        <div class="bg-white/80 p-2 rounded-2xl shadow hover:scale-[1.02] transition">
+          <img src="foto6.jpg" alt="Abrazados" class="w-full h-64 object-cover rounded-xl">
+        </div>
+      </div>
+    </section>
+
+    <!-- Cosas que quiero hacer con vos cuando vuelvas -->
+    <section class="glass rounded-3xl p-6 md:p-8 shadow-xl space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b border-rose-200 pb-3">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="list-checks" class="text-rose-500"></i>
+          <h2 class="text-2xl font-bold text-rose-800 font-cursive text-3xl">Cosas que quiero hacer con vos cuando vuelvas</h2>
+        </div>
+        <button onclick="addPlan(event)" class="edit-only hidden bg-rose-500 text-white px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-rose-600 self-start md:self-auto">
+          + Agregar Plan
+        </button>
+      </div>
+      <div id="plans-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- Sección Separada: Especial Navidad -->
+    <section class="glass rounded-3xl p-6 md:p-8 shadow-xl border-2 border-emerald-200/90 space-y-5 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 border-b border-emerald-100 pb-3">
+        <div class="flex items-center space-x-2">
+          <span class="text-2xl leading-none">🎅</span>
+          <h2 class="text-2xl font-bold text-emerald-900 font-cursive text-3xl">Especial Navidad</h2>
+          <span class="text-2xl leading-none">🦌</span>
+        </div>
+        <button onclick="addVoucher(event)" class="edit-only hidden bg-emerald-600 text-white px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-emerald-700 self-start md:self-auto">
+          + Agregar Vale
+        </button>
+      </div>
+      <p class="text-gray-700 text-sm md:text-base">
+        Aunque esta Navidad nos toque pasarla a la distancia, acá tenés unos vales para cuando volvamos a coincidir. Tocá cada uno para abrirlo.
+      </p>
+      <div id="vouchers-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-4 text-sm text-emerald-900 flex items-center gap-3">
+        <span class="text-xl leading-none">🎻</span>
+        <span>Postdata navideña: hasta cuando suena música linda en esta época, me acuerdo de vos y de lo que me gusta verte hacer lo que amás.</span>
+      </div>
+    </section>
+
+    <!-- Contador de Tiempo & Próximo 25 -->
+    <section class="glass rounded-3xl p-6 md:p-8 text-center shadow-xl space-y-6">
+      <div>
+        <h2 class="text-xl md:text-2xl font-semibold text-rose-700 mb-6 flex items-center justify-center space-x-2">
+          <i data-lucide="clock" class="text-rose-500"></i>
+          <span>Tiempo juntos</span>
+        </h2>
+        <div id="timer" class="grid grid-cols-2 md:grid-cols-5 gap-3 text-rose-900">
+          <div class="bg-white/65 p-4 rounded-2xl shadow-inner">
+            <span id="months" class="text-3xl md:text-4xl font-bold block">0</span>
+            <span class="text-xs uppercase tracking-wider text-rose-600 font-semibold">Meses</span>
+          </div>
+          <div class="bg-white/65 p-4 rounded-2xl shadow-inner">
+            <span id="days" class="text-3xl md:text-4xl font-bold block">0</span>
+            <span class="text-xs uppercase tracking-wider text-rose-600 font-semibold">Días</span>
+          </div>
+          <div class="bg-white/65 p-4 rounded-2xl shadow-inner">
+            <span id="hours" class="text-3xl md:text-4xl font-bold block">0</span>
+            <span class="text-xs uppercase tracking-wider text-rose-600 font-semibold">Horas</span>
+          </div>
+          <div class="bg-white/65 p-4 rounded-2xl shadow-inner">
+            <span id="minutes" class="text-3xl md:text-4xl font-bold block">0</span>
+            <span class="text-xs uppercase tracking-wider text-rose-600 font-semibold">Minutos</span>
+          </div>
+          <div class="bg-white/65 p-4 rounded-2xl shadow-inner col-span-2 md:col-span-1">
+            <span id="seconds" class="text-3xl md:text-4xl font-bold block">0</span>
+            <span class="text-xs uppercase tracking-wider text-rose-600 font-semibold">Segundos</span>
+          </div>
+        </div>
+        <p class="text-xs text-rose-500 mt-4 font-medium">Desde el inolvidable 25 de julio de 2026</p>
+      </div>
+
+      <hr class="border-rose-200">
+
+      <div>
+        <h3 class="text-lg font-bold text-rose-800 mb-3 flex items-center justify-center space-x-2">
+          <i data-lucide="calendar-heart" class="text-rose-500 w-5 h-5"></i>
+          <span>Falta para nuestro próximo mesiversario:</span>
+        </h3>
+        <div class="flex flex-wrap justify-center items-center gap-3 text-rose-900 font-semibold text-sm md:text-base">
+          <div class="bg-rose-100/80 px-4 py-2 rounded-xl"><span id="next-days" class="text-xl font-bold text-rose-700">0</span> días</div>
+          <div class="bg-rose-100/80 px-4 py-2 rounded-xl"><span id="next-hours" class="text-xl font-bold text-rose-700">0</span> hs</div>
+          <div class="bg-rose-100/80 px-4 py-2 rounded-xl"><span id="next-min" class="text-xl font-bold text-rose-700">0</span> min</div>
+          <div class="bg-rose-100/80 px-4 py-2 rounded-xl"><span id="next-sec" class="text-xl font-bold text-rose-700">0</span> seg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta Original -->
+    <section class="glass rounded-3xl p-6 md:p-10 shadow-xl space-y-4">
+      <div class="flex justify-between items-center border-b border-rose-200 pb-4">
+        <h2 class="text-2xl font-bold text-rose-800 font-cursive text-3xl">Carta para mi amor</h2>
+        <button onclick="editLetter(event)" class="edit-only hidden text-rose-500 hover:text-rose-700">
+          <i data-lucide="edit-2" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="letter-content" class="text-gray-700 leading-relaxed whitespace-pre-line text-base md:text-lg">
+Hola mi amor hermosa
+
+Hice esta página para que recuerdes siempre lo infinitamente importante que sos para mí. Desde ese 26 de junio con nuestro primer mensaje y nuestra primera salida el 4 de julio, sabía que vos eras alguien totalmente especial y única.
+
+Cada momento compartido, cada te amo, cada abrazo, cada buenos días y buenas noches, están guardados con todo mi amor. Cada dia que pasa me demostras que como vos no hay nadie, te amo de una forma incondicional, gracias a vos soy alguien mas feliz, alguien mejor, y alguien que quiere mejorar todo el tiempo, me demostraste que por vos quiero intentar todo, tarde lo que tarde y cueste lo que cueste, siempre te voy a querer ver feliz y sonriendo al lado mio.
+
+Gracias por ser mi compañera de vida, por amarme tanto y por todo lo que haces por mi, prometo cuidar siempre de nuestro amor, porque sos mi razón de ser, con vos quiero durar toda la vida, si no sos vos, no quiero nada, así que espero que siempre pueda hacerte muy feliz así como vos lo haces.
+
+Con musho amor, para un bombón como vosh miamor hermosa.
+      </div>
+    </section>
+
+    <!-- Línea de Tiempo -->
+    <section class="space-y-6">
+      <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-rose-800 flex items-center space-x-2">
+          <i data-lucide="calendar" class="text-rose-500"></i>
+          <span>Nuestros Momentos Especiales</span>
+        </h2>
+        <button onclick="addTimelineItem(event)" class="edit-only hidden bg-rose-500 text-white px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-rose-600">
+          + Agregar Momento
+        </button>
+      </div>
+      <div id="timeline-container" class="space-y-4"></div>
+    </section>
+
+    <!-- Razones -->
+    <section class="space-y-6">
+      <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-rose-800 flex items-center space-x-2">
+          <i data-lucide="sparkles" class="text-rose-500"></i>
+          <span>Razones por las que te amo</span>
+        </h2>
+        <button onclick="addReason(event)" class="edit-only hidden bg-rose-500 text-white px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-rose-600">
+          + Agregar Razón
+        </button>
+      </div>
+      <div id="reasons-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    let isEditMode = false;
+    const startDate = new Date(2026, 6, 25);
+
+    let timelineData = [
+      { id: 1, date: "26 de Junio", title: "Primer Mensaje", desc: "El día en que empezó todo con nuestro primer mensaje." },
+      { id: 2, date: "4 de Julio", title: "Primera Salida", desc: "El dia que me enamoraste con la vista." },
+      { id: 3, date: "5 de Julio", title: "Primer 'Mi Amor'", desc: "El primer 'mi amor' antes de ser novios oficialmente." },
+      { id: 4, date: "7 de Julio", title: "Primer Beso", desc: "Un momento unico e inolvidable juntos." },
+      { id: 5, date: "25 de Julio", title: "El día que te pedí ser mi novia", desc: "El dia que fui la persona mas feliz del mundo." }
+    ];
+
+    let reasonsData = [
+      "Por hacer mi vida más feliz y alegre.",
+      "Por la hermosa forma en la que me miras cuando nos vemos.",
+      "Por siempre escucharme en los momentos malos.",
+      "Por tus abrazos que me hacen sentir en casa.",
+      "Por la paciencia y dulzura con la que me tratas.",
+      "Por cada risa y momento lindo que compartimos.",
+      "Por ser mi compañera incondicional en todo momento."
+    ];
+
+    let vouchersData = [
+      { title: "Vale #1", detail: "Tarde de mates y charla larga apenas nos veamos.", opened: false },
+      { title: "Vale #2", detail: "Elegís vos qué comemos o pedimos.", opened: false },
+      { title: "Vale #3", detail: "Videollamada larga o peli juntos a la distancia.", opened: false }
+    ];
+
+    let plansData = [
+      { text: "Salir a cenar juntos", done: false },
+      { text: "Noche de pelis con pochoclos", done: false },
+      { text: "Ir al río a tomar mates", done: false },
+      { text: "Salir a caminar juntos", done: false },
+      { text: "Ir al cine", done: false },
+      { text: "Cocinar algo juntos en casa", done: false },
+      { text: "Escucharte tocar el violín un rato", done: false }
+    ];
+
+    if (localStorage.getItem('tv_timeline')) timelineData = JSON.parse(localStorage.getItem('tv_timeline'));
+    if (localStorage.getItem('tv_reasons')) reasonsData = JSON.parse(localStorage.getItem('tv_reasons'));
+    if (localStorage.getItem('tv_vouchers')) vouchersData = JSON.parse(localStorage.getItem('tv_vouchers'));
+    if (localStorage.getItem('tv_plans_v1')) plansData = JSON.parse(localStorage.getItem('tv_plans_v1'));
+    if (localStorage.getItem('tv_letter')) document.getElementById('letter-content').innerText = localStorage.getItem('tv_letter');
+    if (localStorage.getItem('tv_5months_v2')) document.getElementById('five-months-note').innerText = localStorage.getItem('tv_5months_v2');
+    if (localStorage.getItem('tv_spotify_embed_v2')) document.getElementById('spotify-frame').src = localStorage.getItem('tv_spotify_embed_v2');
+
+    function closeModal(e) {
+      if (e) e.stopPropagation();
+      const modal = document.getElementById('welcome-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => modal.remove(), 500);
+    }
+
+    function changeSpotify(e) {
+      e.stopPropagation();
+      const url = prompt("Pegá el link de la canción o playlist de Spotify:");
+      if (!url) return;
+      const embedUrl = url
+        .replace("open.spotify.com/intl-es/", "open.spotify.com/")
+        .replace("open.spotify.com/", "open.spotify.com/embed/")
+        .split("?")[0];
+      const finalUrl = `${embedUrl}?utm_source=generator`;
+      const frame = document.getElementById('spotify-frame');
+      frame.src = finalUrl;
+      frame.height = finalUrl.includes("/playlist/") || finalUrl.includes("/album/") ? "352" : "152";
+      localStorage.setItem('tv_spotify_embed_v2', finalUrl);
+    }
+
+    function spawnHeart(e) {
+      const heart = document.createElement('div');
+      heart.className = 'click-heart text-rose-500 fill-rose-500';
+      heart.style.left = `${e.clientX}px`;
+      heart.style.top = `${e.clientY}px`;
+      heart.innerHTML = `<svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1200);
+    }
+
+    function updateTimer() {
+      const now = new Date();
+      let months = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
+      let tempDate = new Date(startDate);
+      tempDate.setMonth(tempDate.getMonth() + months);
+
+      if (now < tempDate) {
+        months--;
+        tempDate = new Date(startDate);
+        tempDate.setMonth(tempDate.getMonth() + months);
+      }
+
+      const diff = Math.abs(now - tempDate);
+      document.getElementById('months').innerText = months;
+      document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById('minutes').innerText = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById('seconds').innerText = Math.floor((diff / 1000) % 60);
+
+      let nextAnniv = new Date(now.getFullYear(), now.getMonth(), 25, 0, 0, 0);
+      if (now >= nextAnniv) nextAnniv.setMonth(nextAnniv.getMonth() + 1);
+      const nextDiff = nextAnniv - now;
+      document.getElementById('next-days').innerText = Math.floor(nextDiff / (1000 * 60 * 60 * 24));
+      document.getElementById('next-hours').innerText = Math.floor((nextDiff / (1000 * 60 * 60)) % 24);
+      document.getElementById('next-min').innerText = Math.floor((nextDiff / (1000 * 60)) % 60);
+      document.getElementById('next-sec').innerText = Math.floor((nextDiff / 1000) % 60);
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    function renderPlans() {
+      const container = document.getElementById('plans-container');
+      container.innerHTML = '';
+      plansData.forEach((plan, i) => {
+        const row = document.createElement('div');
+        row.className = "bg-white/80 rounded-2xl px-4 py-3 shadow-sm border border-rose-100 flex items-center justify-between gap-3";
+        const label = document.createElement('label');
+        label.className = "flex items-center gap-3 cursor-pointer flex-1 select-none";
+        label.onclick = (e) => e.stopPropagation();
+
+        const cb = document.createElement('input');
+        cb.type = "checkbox";
+        cb.checked = plan.done;
+        cb.className = "w-4 h-4 accent-rose-500 rounded cursor-pointer";
+        cb.onchange = () => {
+          plansData[i].done = cb.checked;
+          saveData();
+          renderPlans();
+        };
+
+        const span = document.createElement('span');
+        span.className = plan.done
+          ? "text-sm font-medium text-gray-400 line-through"
+          : "text-sm font-medium text-rose-900";
+        span.innerText = plan.text;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        row.appendChild(label);
+
+        if (isEditMode) {
+          const del = document.createElement('button');
+          del.className = "text-red-500 hover:text-red-700 text-xs";
+          del.innerText = "Borrar";
+          del.onclick = (e) => {
+            e.stopPropagation();
+            plansData.splice(i, 1);
+            saveData();
+            renderPlans();
+          };
+          row.appendChild(del);
+        }
+        container.appendChild(row);
+      });
+    }
+
+    function addPlan(e) {
+      e.stopPropagation();
+      const text = prompt("¿Qué plan querés sumar para cuando vuelva?");
+      if (text) {
+        plansData.push({ text, done: false });
+        saveData();
+        renderPlans();
+      }
+    }
+
+    function renderVouchers() {
+      const container = document.getElementById('vouchers-container');
+      container.innerHTML = '';
+      vouchersData.forEach((v, i) => {
+        const card = document.createElement('div');
+        card.className = "bg-white/75 rounded-2xl p-4 shadow border border-rose-100 cursor-pointer transition hover:scale-[1.02] space-y-2";
+        card.onclick = (e) => {
+          e.stopPropagation();
+          vouchersData[i].opened = !vouchersData[i].opened;
+          saveData();
+          renderVouchers();
+        };
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">${v.title}</span>
+            <i data-lucide="${v.opened ? 'check-circle-2' : 'gift'}" class="w-4 h-4 text-rose-500"></i>
+          </div>
+          <p class="text-sm font-medium text-rose-900">
+            ${v.opened ? v.detail : "Tocá para descubrir tu regalo navideño"}
+          </p>
+        `;
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function addVoucher(e) {
+      e.stopPropagation();
+      const title = prompt("Nombre del vale (ej: Vale #4):");
+      const detail = prompt("¿Qué incluye?");
+      if (title && detail) {
+        vouchersData.push({ title, detail, opened: false });
+        saveData();
+        renderVouchers();
+      }
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = '';
+      timelineData.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = "glass rounded-2xl p-5 shadow-md flex items-center justify-between gap-4";
+        div.innerHTML = `
+          <div class="space-y-1 text-left">
+            <span class="inline-block bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1 rounded-full">${item.date}</span>
+            <h3 class="text-xl font-bold text-rose-900">${item.title}</h3>
+            <p class="text-gray-600 text-sm">${item.desc}</p>
+          </div>
+          ${isEditMode ? `
+            <div class="flex space-x-2">
+              <button onclick="editTimeline(event, ${index})" class="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600"><i data-lucide="edit" class="w-4 h-4"></i></button>
+              <button onclick="deleteTimeline(event, ${index})" class="bg-red-500 text-white p-2 rounded-full hover:bg-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          ` : ''}
+        `;
+        container.appendChild(div);
+      });
+      lucide.createIcons();
+    }
+
+    function renderReasons() {
+      const container = document.getElementById('reasons-container');
+      container.innerHTML = '';
+      reasonsData.forEach((reason, index) => {
+        const div = document.createElement('div');
+        div.className = "glass rounded-2xl p-5 shadow flex flex-col justify-between space-y-3";
+        div.innerHTML = `
+          <div class="flex items-start space-x-3">
+            <i data-lucide="heart" class="text-rose-500 w-5 h-5 fill-rose-500 shrink-0 mt-0.5"></i>
+            <p class="text-rose-900 text-sm font-medium leading-relaxed">${reason}</p>
+          </div>
+          ${isEditMode ? `
+            <div class="flex justify-end border-t border-rose-100 pt-2">
+              <button onclick="deleteReason(event, ${index})" class="text-red-500 hover:text-red-700 text-xs flex items-center space-x-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Borrar</span>
+              </button>
+            </div>
+          ` : ''}
+        `;
+        container.appendChild(div);
+      });
+      lucide.createIcons();
+    }
+
+    function saveData() {
+      localStorage.setItem('tv_timeline', JSON.stringify(timelineData));
+      localStorage.setItem('tv_reasons', JSON.stringify(reasonsData));
+      localStorage.setItem('tv_vouchers', JSON.stringify(vouchersData));
+      localStorage.setItem('tv_plans_v1', JSON.stringify(plansData));
+    }
+
+    function toggleEditMode(e) {
+      if (e) e.stopPropagation();
+      isEditMode = !isEditMode;
+      document.getElementById('edit-text').innerText = isEditMode ? "Ver como Regalo" : "Modo Edición";
+      document.querySelectorAll('.edit-only').forEach(el => el.classList.toggle('hidden', !isEditMode));
+      renderPlans();
+      renderTimeline();
+      renderReasons();
+    }
+
+    function editFiveMonths(e) {
+      e.stopPropagation();
+      const current = document.getElementById('five-months-note').innerText;
+      const next = prompt("Editá tu carta de los 5 meses:", current);
+      if (next) {
+        document.getElementById('five-months-note').innerText = next;
+        localStorage.setItem('tv_5months_v2', next);
+      }
+    }
+
+    function deleteTimeline(e, index) {
+      e.stopPropagation();
+      if (confirm("¿Seguro que querés borrar este momento?")) {
+        timelineData.splice(index, 1);
+        saveData();
+        renderTimeline();
+      }
+    }
+
+    function editTimeline(e, index) {
+      e.stopPropagation();
+      const item = timelineData[index];
+      const newTitle = prompt("Título:", item.title);
+      const newDate = prompt("Fecha:", item.date);
+      const newDesc = prompt("Descripción:", item.desc);
+      if (newTitle && newDate) {
+        timelineData[index] = { ...item, title: newTitle, date: newDate, desc: newDesc || '' };
+        saveData();
+        renderTimeline();
+      }
+    }
+
+    function addTimelineItem(e) {
+      e.stopPropagation();
+      const title = prompt("Título del momento:");
+      const date = prompt("Fecha:");
+      const desc = prompt("Descripción:");
+      if (title && date) {
+        timelineData.push({ id: Date.now(), title, date, desc: desc || '' });
+        saveData();
+        renderTimeline();
+      }
+    }
+
+    function deleteReason(e, index) {
+      e.stopPropagation();
+      reasonsData.splice(index, 1);
+      saveData();
+      renderReasons();
+    }
+
+    function addReason(e) {
+      e.stopPropagation();
+      const text = prompt("Escribí la razón:");
+      if (text) {
+        reasonsData.push(text);
+        saveData();
+        renderReasons();
+      }
+    }
+
+    function editLetter(e) {
+      e.stopPropagation();
+      const current = document.getElementById('letter-content').innerText;
+      const newText = prompt("Edita tu carta:", current);
+      if (newText) {
+        document.getElementById('letter-content').innerText = newText;
+        localStorage.setItem('tv_letter', newText);
+      }
+    }
+
+    function createEffects() {
+      const hearts = document.getElementById('hearts-container');
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart text-rose-400';
+        heart.style.left = `${Math.random() * 100}vw`;
+        heart.style.animationDuration = `${7 + Math.random() * 6}s`;
+        heart.style.animationDelay = `${Math.random() * 5}s`;
+        heart.innerHTML = `<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        hearts.appendChild(heart);
+      }
+
+      const snow = document.getElementById('snow-container');
+      for (let i = 0; i < 24; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.innerText = '❄';
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.fontSize = `${12 + Math.random() * 12}px`;
+        flake.style.animationDuration = `${6 + Math.random() * 8}s`;
+        flake.style.animationDelay = `${Math.random() * 6}s`;
+        snow.appendChild(flake);
+      }
+    }
+
+    renderPlans();
+    renderVouchers();
+    renderTimeline();
+    renderReasons();
+    createEffects();
+  </script>
+</body>
+</html>
